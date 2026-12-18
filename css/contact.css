@@ -1,0 +1,33 @@
+/* contact.css — Contacts shown as a phone (wide enough, with signal bars, wifi, battery % and time) */
+body.phone-page{height:100vh;overflow:hidden;background:var(--bg);display:flex;justify-content:center;padding:10px}
+.phone{width:100%;height:100%;min-height:0;max-width:560px;display:flex;flex-direction:column;background:#0b0820;padding:12px 12px 14px;
+  box-shadow:0 -6px #4b3f93,0 6px #2a2252,-6px 0 #4b3f93,6px 0 #2a2252,0 14px 0 rgba(0,0,0,.4)}
+.speaker{height:22px;display:grid;place-items:center}.speaker i{display:block;width:90px;height:8px;background:#2a2252;box-shadow:0 0 0 3px #171230}
+.screen{flex:1;min-height:0;display:flex;flex-direction:column;background:linear-gradient(#2b2358,#171230);overflow:hidden}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:6px 14px;background:#0f0b22;font-size:22px;color:var(--ink)}
+.sicons{display:flex;align-items:center;gap:10px}.sicons svg.off{opacity:.3}
+.bat{display:flex;align-items:center;gap:6px}.bat b{font-weight:400;font-size:21px;color:var(--ink)}
+.cell{position:relative;display:block;width:34px;height:16px;border:3px solid var(--ink);padding:1px}
+.cell::after{content:"";position:absolute;right:-7px;top:2px;width:4px;height:6px;background:var(--ink)}
+.cell i{display:block;height:100%;width:100%;background:#7bd96a}.cell.low i{background:#e0245e}
+.top{padding:18px 18px 10px;text-align:center}.top h1{font-size:15px;color:var(--gold);text-shadow:3px 3px 0 #171230}
+#list{flex:1;overflow:auto;padding:6px 18px 16px;display:flex;flex-direction:column;gap:14px}
+.who{text-align:center}.who img{width:96px;height:96px;object-fit:cover;box-shadow:0 -4px #7a68d4,0 4px #7a68d4,-4px 0 #7a68d4,4px 0 #7a68d4}
+.who b{display:block;margin-top:14px;font-family:var(--px);font-weight:400;font-size:11px;line-height:1.7}
+.row{display:flex;gap:14px;align-items:center;padding:12px 14px;text-decoration:none;color:var(--ink)}a.row:hover{background:var(--panel2)}
+.row .ic{width:46px;height:46px;flex:none;display:grid;place-items:center;background:var(--panel2);color:var(--gold);box-shadow:0 -3px #5546a8,0 3px #5546a8,-3px 0 #5546a8,3px 0 #5546a8}
+.row small{display:block;color:var(--muted);font-size:19px}.row span.v{font-size:23px;word-break:break-word}
+.mapcard{padding:10px;display:flex;flex-direction:column;gap:8px}
+.map-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:22px}.map-head span{display:flex;gap:8px;align-items:center}
+.mapcard iframe{width:100%;height:300px;border:0;background:#fff}.mapcard small{color:var(--muted);font-size:19px}
+.home{display:grid;place-items:center;padding:10px;background:#0f0b22}
+.home button{width:80px;height:18px;display:grid;place-items:center}.home span{display:block;width:60px;height:6px;background:var(--muted)}.home button:hover span{background:var(--gold)}
+
+/* scroll fix: the list may shrink and scroll inside the phone screen */
+#list{min-height:0;overscroll-behavior:contain}
+.mapwrap{position:relative}.mapwrap .mapcover{position:absolute;inset:0;display:grid;place-items:center;background:rgba(15,11,34,.55);color:var(--ink);font-size:22px;text-align:center;cursor:var(--cursor-pointer)}
+.mapwrap .mapcover.off{display:none}
+/* make the phone exactly as tall as the window so its bottom bar is visible and the list scrolls inside it */
+body.phone-page{display:block;padding:10px}
+.phone{height:calc(100vh - 20px);margin:0 auto}
+.mapwrap .mapcover{font-family:var(--body);font-size:22px;line-height:1.15;padding:10px}

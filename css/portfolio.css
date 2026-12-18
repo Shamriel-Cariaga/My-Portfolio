@@ -1,0 +1,162 @@
+/* the computer (a tiny pixel desktop) */
+body.os{overflow:hidden;background:#0f0b22}
+#screen{position:relative;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+#screen.off{animation:crtoff .55s steps(8) forwards}
+@keyframes crtoff{0%{transform:none;filter:none}60%{transform:scaleY(.02);filter:brightness(3)}100%{transform:scale(0,.01);filter:brightness(0)}}
+#desktop{position:relative;z-index:1;flex:1;overflow:hidden;
+  background:
+   radial-gradient(circle at 20% 30%,#fff6d6 0 1.5px,transparent 2px) 0 0/140px 120px,
+   radial-gradient(circle at 70% 60%,#cdbfff 0 1.5px,transparent 2px) 0 0/190px 170px,
+   radial-gradient(circle at 45% 85%,#ffd86b 0 1.5px,transparent 2px) 0 0/230px 210px,
+   linear-gradient(#1a1440,#2d2560 70%,#3d3284)}
+.mark{position:absolute;right:22px;bottom:18px;font-family:var(--px);font-size:clamp(9px,1.4vw,14px);color:rgba(243,236,255,.35);text-align:right;line-height:2;pointer-events:none}
+#icons{position:absolute;left:14px;top:14px;display:flex;flex-direction:column;gap:14px}
+.icon{width:104px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 4px;color:var(--ink);text-align:center;font-size:21px;line-height:1}
+.icon .ic{width:60px;height:60px;display:grid;place-items:center;background:var(--panel2);color:var(--gold);
+  box-shadow:0 -3px #7a68d4,0 3px #2a2252,-3px 0 #7a68d4,3px 0 #2a2252}
+.icon:hover,.icon:focus-visible{background:rgba(122,104,212,.35)}
+.icon span.t{text-shadow:2px 2px 0 #0f0b22}
+
+/* windows */
+.win{position:absolute;display:flex;flex-direction:column;background:var(--bg);width:min(720px,94%);height:min(470px,88%);
+  box-shadow:0 -4px #7a68d4,0 4px #2a2252,-4px 0 #7a68d4,4px 0 #2a2252,8px 12px 0 rgba(0,0,0,.4);animation:wopen .18s steps(4)}
+@keyframes wopen{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.win.min{display:none}
+.wbar{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 12px;background:linear-gradient(90deg,#5546a8,#3a2f74);color:var(--ink);font-family:var(--px);font-size:10px;touch-action:none;user-select:none}
+.win.active .wbar{background:linear-gradient(90deg,#8a79e0,#5546a8)}
+.wbar .tt{flex:1;display:flex;gap:10px;align-items:center;cursor:var(--cursor)}
+.wbar button{width:26px;height:26px;font-family:var(--px);font-size:10px;background:#d8cdfa;color:#2b2358;box-shadow:0 -2px #fff,0 2px #7a68d4,-2px 0 #fff,2px 0 #7a68d4}
+.wbar button.cl{background:#d96a8a;color:#fff}.wbar button:active{transform:translateY(2px)}
+.wbody{flex:1;overflow:auto;padding:18px 20px}
+.win .h2{font-family:var(--px);font-size:11px;color:var(--pink);margin-bottom:12px}
+
+/* projects */
+.proj{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:14px;margin-bottom:22px}
+.thumb{aspect-ratio:4/3;background:#0f0b22 center/cover;display:grid;place-items:center;color:#5546a8;box-shadow:inset 0 0 0 3px #3a2f74}
+.proj h3{font-size:12px;color:var(--gold);margin-bottom:6px;line-height:1.6}.proj .yr{color:var(--muted);font-size:20px}
+.proj p{font-size:22px;margin:6px 0 10px}
+@media(max-width:620px){.proj{grid-template-columns:1fr}}
+/* code files */
+.file{margin-bottom:22px}.file .fh{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:var(--panel2);font-size:22px}
+.file .fh b{font-weight:400;color:var(--teal)}.file .fh em{font-style:normal;color:var(--muted)}
+.file p{font-size:21px;color:var(--muted);padding:6px 12px 0;background:#0f0b22}
+pre{margin:0;padding:12px 14px;background:#0f0b22;color:#d7ffe8;font-family:var(--body);font-size:21px;line-height:1.25;overflow:auto;counter-reset:l}
+pre span.ln{display:block;counter-increment:l;white-space:pre}
+pre span.ln::before{content:counter(l);display:inline-block;width:2.2em;margin-right:.9em;text-align:right;color:#6d60b8}
+/* notepad */
+.tabs{display:flex;gap:6px;margin-bottom:-4px}.tabs button{padding:6px 14px;font-size:21px;background:var(--panel);color:var(--muted)}.tabs button.on{background:#f6f0de;color:#2b2358}
+.pad{background:#f6f0de;color:#2b2358;padding:18px 20px;font-size:25px;white-space:pre-wrap;line-height:1.2;min-height:240px}
+.pad::after{content:"_";animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* taskbar + start menu */
+#taskbar{display:flex;align-items:center;gap:10px;padding:6px 10px;background:var(--panel);border-top:4px solid var(--line);position:relative;z-index:5}
+.startbtn{display:flex;gap:10px;align-items:center;font-family:var(--px);font-size:10px;padding:9px 12px;background:var(--gold);color:#2b2358;box-shadow:0 -3px #fff0b8,0 3px #b58a22,-3px 0 #fff0b8,3px 0 #b58a22}
+.startbtn:active,.startbtn.on{transform:translateY(2px)}
+#tasks{flex:1;display:flex;gap:8px;overflow:hidden}
+.task{max-width:170px;padding:6px 12px;font-size:20px;background:var(--panel2);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 -3px #5546a8,0 3px #2a2252,-3px 0 #5546a8,3px 0 #2a2252}
+.task.on{background:#5546a8}
+.power{width:36px;height:36px;display:grid;place-items:center;background:#d96a8a;color:#fff;box-shadow:0 -3px #f08aa6,0 3px #8a2e4a,-3px 0 #f08aa6,3px 0 #8a2e4a}
+.power:hover{background:#ef7f9f}
+#clock{font-size:24px;color:var(--muted);min-width:56px;text-align:right}
+#startMenu{position:absolute;left:10px;bottom:56px;z-index:6;width:250px;padding:10px;background:var(--panel);
+  box-shadow:0 -4px #7a68d4,0 4px #2a2252,-4px 0 #7a68d4,4px 0 #2a2252,8px 8px 0 rgba(0,0,0,.4)}
+#startMenu[hidden]{display:none}
+#startMenu .mi{display:flex;gap:12px;align-items:center;width:100%;padding:10px;font-size:24px;text-align:left;color:var(--ink)}
+#startMenu .mi:hover,#startMenu .mi:focus-visible{background:#5546a8}
+#startMenu .mi svg{color:var(--gold)}#startMenu hr{border:0;border-top:3px solid var(--line);margin:6px 0}
+#startMenu .mi.off svg{color:#ff8aa6}
+
+/* boot + shutdown */
+#boot,#shutdown{position:absolute;inset:0;z-index:20;background:#0f0b22;display:flex;align-items:center;justify-content:center;font-family:var(--px);font-size:clamp(9px,1.4vw,13px);line-height:2.2}
+#boot.done{animation:bootout .5s steps(5) forwards}@keyframes bootout{to{opacity:0;visibility:hidden}}
+#boot .bios{width:min(480px,86%)}.dim{color:var(--muted)}#bootLines{margin:12px 0;color:var(--teal);min-height:70px}
+#shutdown{flex-direction:column;gap:20px;color:var(--pink)}#shutdown[hidden]{display:none}
+.bar{width:min(320px,80%);height:20px;border:4px solid #7a68d4;padding:2px}.bar i{display:block;height:100%;width:0;background:var(--gold)}
+#boot .bar{width:100%}
+.scan{position:absolute;inset:0;z-index:30;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.14) 2px 3px);mix-blend-mode:multiply}
+@media(max-width:700px){.win{width:100%!important;height:100%!important;left:0!important;top:0!important}.icon{width:84px;font-size:19px}}
+
+/* ===== bigger desktop, maximise, live windows ===== */
+.win{width:min(900px,94%);height:min(600px,90%)}
+.win.big{width:min(1080px,96%);height:min(660px,94%)}
+.win.max{left:0!important;top:0!important;width:100%!important;height:100%!important;box-shadow:none}
+.wbar button.mx{background:#cfe9ff}.wbar button.rl,.wbar button.nt{background:#ffe9a6;width:30px}
+.wbody{position:relative}.win.live-win .wbody{padding:0;overflow:hidden;background:#fff}
+iframe.live{width:100%;height:100%;border:0;display:block;background:#fff}
+.toolrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.toolrow .h2{margin:0}
+.fbtn{padding:8px 12px;background:#0f0b22}.plinks{margin-top:14px}
+#icons{flex-direction:column;flex-wrap:wrap;max-height:calc(100% - 20px)}
+.mark{max-width:34%}
+
+/* start-up code screen (before the loading bar) */
+#boot{align-items:flex-start;justify-content:flex-start;overflow:hidden}
+#post{margin:0;padding:22px;font-family:var(--body);font-size:clamp(17px,2.2vw,26px);line-height:1.2;color:#c9ffe2;white-space:pre-wrap;width:100%;text-shadow:0 0 6px rgba(143,227,214,.5)}
+#post::after{content:"_";animation:blink 1s steps(2) infinite}
+#biosBox{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#biosBox[hidden]{display:none}
+#biosBox>*{width:min(480px,86%)}
+
+/* ===== right icon, dialog, notes, calculator, centered loading ===== */
+#iconsR{position:absolute;right:14px;top:14px;display:flex;flex-direction:column}
+#biosBox>*{width:min(420px,80%)}#loadTxt{font-family:var(--px);font-size:clamp(11px,1.6vw,16px);color:var(--ink);text-align:center;letter-spacing:2px;margin-bottom:22px}
+#startMenu{max-height:calc(100% - 70px);overflow:auto;width:260px}
+.pad-btn{margin:6px 0 0;white-space:normal;text-align:left;line-height:1.7}
+.pad.done::after{content:none}
+.pnote{font-size:21px;color:var(--muted);margin-bottom:8px}.pnote b{color:var(--gold);font-weight:400}
+.btn.del{background:#d96a8a;color:#fff;box-shadow:0 -3px #f08aa6,0 3px #8a2e4a,-3px 0 #f08aa6,3px 0 #8a2e4a}
+.gi div .btn{margin:4px 6px 0 0}
+.lightbox{flex-direction:row;gap:12px}.lightbox{display:flex;align-items:center;justify-content:center}.lightbox figure{max-width:78%;text-align:center}
+.lightbox figcaption{font-size:24px;margin-top:8px}.lbx{position:absolute;right:14px;top:14px}
+/* dialog */
+.dialog{position:absolute;inset:0;z-index:25;background:rgba(10,7,25,.75);display:grid;place-items:center;padding:16px}
+.dbox{max-width:480px;padding:22px}.dbox h3{font-size:12px;color:var(--gold);margin-bottom:14px}.dbox p{font-size:24px;margin-bottom:16px}
+.dbtn{display:flex;gap:12px;flex-wrap:wrap}
+
+/* loading bar: dead centre of the screen, shown AFTER the start-up code */
+#biosBox{position:fixed;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:21}
+#biosBox[hidden]{display:none}
+#loadTxt .dots{display:inline-block;width:5ch;text-align:left}
+#boot #biosBox{position:fixed;left:0;top:0;right:0;bottom:0;width:100%;max-width:none;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+#boot #biosBox[hidden]{display:none}
+#boot #biosBox>p{width:auto;margin:0 0 22px}
+#boot #biosBox>.bar{width:min(420px,80vw)}
+
+/* loading phase: the code screen is cleared and the bar sits exactly in the CENTER of the screen */
+#boot.loadphase{display:flex;align-items:center;justify-content:center}
+#boot.loadphase #biosBox{position:static;inset:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(420px,80%)}
+#boot.loadphase #biosBox[hidden]{display:none}
+#boot.loadphase #biosBox>*{width:100%}#loadTxt{min-height:1.6em}
+
+/* PixelOS start-up screen: big name + small "starting up..." */
+.osname{font-family:var(--px);font-size:clamp(30px,7vw,76px);color:var(--ink);letter-spacing:4px;text-align:center;margin-bottom:14px;
+  text-shadow:0 5px 0 #5b4bb0,0 10px 0 #2b2358,0 0 36px rgba(255,216,107,.35)}
+#boot #biosBox #loadTxt{font-size:clamp(11px,1.8vw,18px);color:var(--pink);letter-spacing:3px;margin-bottom:30px;text-align:center}
+#boot #biosBox .bar{width:min(380px,80%)}
+
+.cwarn{max-width:520px;text-align:center;font-size:21px;color:#555;background:#fff8d6;padding:8px 12px;box-shadow:0 0 0 3px #e6d98a}
+
+/* draggable icons */
+#icons{position:absolute;inset:0;display:block;max-height:none;pointer-events:none}
+#icons .icon{position:absolute;pointer-events:auto;touch-action:none;user-select:none}
+
+
+/* PixelOS block exactly centred; "starting up" stays centred, the dots hang off its right side */
+#boot.loadphase{display:flex!important;align-items:center;justify-content:center}
+#boot.loadphase #biosBox{position:static;inset:auto;width:min(560px,90%);height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:auto}
+#boot.loadphase #biosBox[hidden]{display:none}
+#boot.loadphase #biosBox .osname{width:auto;margin:0 0 18px}
+#boot.loadphase #biosBox #loadTxt{width:auto;margin:0 0 30px;text-align:center}
+#boot.loadphase #biosBox .bar{width:min(380px,80vw)}
+.lt{position:relative;display:inline-block;white-space:nowrap}.lt .dots{position:absolute;left:100%;top:0;width:5ch;text-align:left;display:block}
+
+/* selected card (arrow keys), code view in cards, resize handles */
+.proj.sel{outline:4px solid var(--gold);outline-offset:3px;background:var(--panel2)}
+.proj .codeview{grid-column:1 / -1;margin:0;max-height:260px}
+.rz{position:absolute;z-index:6;touch-action:none}
+.rz-e,.rz-w{top:12px;bottom:12px;width:10px}.rz-n,.rz-s{left:12px;right:12px;height:10px}
+.rz-e{right:-6px;cursor:ew-resize}.rz-w{left:-6px;cursor:ew-resize}.rz-n{top:-6px;cursor:ns-resize}.rz-s{bottom:-6px;cursor:ns-resize}
+.rz-ne,.rz-nw,.rz-se,.rz-sw{width:16px;height:16px}
+.rz-ne{right:-6px;top:-6px;cursor:nesw-resize}.rz-sw{left:-6px;bottom:-6px;cursor:nesw-resize}.rz-nw{left:-6px;top:-6px;cursor:nwse-resize}.rz-se{right:-6px;bottom:-6px;cursor:nwse-resize}
+.rz-se::after{content:"";position:absolute;right:7px;bottom:7px;width:8px;height:8px;border-right:3px solid var(--gold);border-bottom:3px solid var(--gold);opacity:.8}
+.win.max .rz{display:none}

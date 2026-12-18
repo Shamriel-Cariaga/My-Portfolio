@@ -1,0 +1,445 @@
+
+/* ========================================
+   1. GENERAL STYLING
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f0fdfa;
+    color: #334155;
+    line-height: 1.6;
+}
+
+/* ========================================
+   2. HEADER
+======================================== */
+
+.header {
+    background: linear-gradient(135deg, #0f766e, #115e59);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.header h1 {
+    font-size: 32px;
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+}
+
+.header p {
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+/* ========================================
+   3. MAIN CONTAINER
+======================================== */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+.map-section {
+    background-color: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(15, 118, 110, 0.08);
+}
+
+.map-section h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #0f766e;
+    font-size: 24px;
+}
+
+/* ========================================
+   4. SEARCH BAR
+======================================== */
+
+.search-container {
+    position: relative;
+    display: flex;
+    max-width: 650px;
+    margin: 0 auto 22px;
+    gap: 10px;
+}
+
+#locationSearch {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    font-size: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    outline: none;
+    background-color: #ffffff;
+    transition: 0.2s;
+}
+
+#locationSearch:focus {
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+#clearSearch {
+    padding: 12px 22px;
+    border: none;
+    background-color: #64748b;
+    color: white;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+#clearSearch:hover {
+    background-color: #475569;
+}
+
+/* ========================================
+   5. SEARCH RESULTS
+======================================== */
+
+.search-results {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 80px;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    margin-top: 6px;
+    z-index: 1000;
+    max-height: 250px;
+    overflow-y: auto;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+.search-result-item {
+    padding: 13px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid #f1f5f9;
+    transition: 0.2s;
+}
+
+.search-result-item:hover {
+    background-color: #f0fdfa;
+    color: #0f766e;
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.no-results {
+    padding: 13px 16px;
+    color: #64748b;
+}
+
+/* ========================================
+   6. LOCATION DROPDOWN
+======================================== */
+
+.dropdown-container {
+    max-width: 650px;
+    margin: 0 auto 22px;
+}
+
+.dropdown-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #334155;
+    font-size: 14px;
+}
+
+#locationDropdown {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background-color: white;
+    color: #334155;
+    cursor: pointer;
+    outline: none;
+}
+
+#locationDropdown:focus {
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+/* ========================================
+   7. MAP
+======================================== */
+
+#mymap {
+    width: 100%;
+    height: 600px;
+    border: 2px solid #0f766e;
+    border-radius: 12px;
+    overflow: hidden;
+    z-index: 1;
+    background-color: #e2e8f0;
+}
+
+/* Keep Leaflet controls visible */
+.leaflet-control-zoom {
+    border: none !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+}
+
+.leaflet-control-zoom a {
+    color: #0f766e !important;
+}
+
+.leaflet-control-attribution {
+    font-size: 10px !important;
+}
+
+/* ========================================
+   8. CUSTOM MAP MARKERS
+======================================== */
+
+.nbsc-marker,
+.jollibee-marker,
+.church-marker,
+.home-marker,
+.gym-marker,
+.market-marker,
+.plaza-marker,
+.hypermart-marker,
+.pizzakid-marker,
+.police-marker,
+.fire-marker {
+    width: 25px;
+    height: 25px;
+    border: 3px solid white;
+    border-radius: 50%;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.4);
+}
+
+/* School */
+.nbsc-marker {
+    background-color: #16a34a;
+}
+
+/* Jollibee */
+.jollibee-marker {
+    background-color: #dc2626;
+}
+
+/* Church */
+.church-marker {
+    background-color: #2563eb;
+}
+
+/* Home */
+.home-marker {
+    background-color: #9333ea;
+}
+
+/* Gymnasium */
+.gym-marker {
+    background-color: #f59e0b;
+}
+
+/* Market */
+.market-marker {
+    background-color: #eab308;
+}
+
+/* Plaza */
+.plaza-marker {
+    background-color: #0891b2;
+}
+
+/* Hypermart */
+.hypermart-marker {
+    background-color: #ea580c;
+}
+
+/* Pizza Kid */
+.pizzakid-marker {
+    background-color: #db2777;
+}
+
+/* Police Station */
+.police-marker {
+    background-color: #1d4ed8;
+}
+
+/* Fire Station */
+.fire-marker {
+    background-color: #b91c1c;
+}
+
+/* ========================================
+   9. POPUP
+======================================== */
+
+.leaflet-popup-content-wrapper {
+    border-radius: 10px;
+}
+
+.leaflet-popup-content {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 13px 16px;
+}
+
+.popup-title {
+    font-weight: bold;
+    font-size: 16px;
+    color: #0f766e;
+    margin-bottom: 5px;
+}
+
+/* ========================================
+   10. MAP BUTTONS
+======================================== */
+
+.map-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.map-controls button {
+    padding: 13px 24px;
+    border: none;
+    border-radius: 9px;
+    background-color: #0f766e;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.map-controls button:hover {
+    background-color: #115e59;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(15, 118, 110, 0.2);
+}
+
+.map-controls button:active {
+    transform: translateY(0);
+}
+
+/* ========================================
+   11. FOOTER
+======================================== */
+
+.footer {
+    text-align: center;
+    background-color: #134e4a;
+    color: white;
+    padding: 20px;
+    margin-top: 35px;
+    font-size: 13px;
+}
+
+/* ========================================
+   12. RESPONSIVE DESIGN
+======================================== */
+
+@media screen and (max-width: 768px) {
+
+    .header {
+        padding: 25px 15px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .container {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    .map-section {
+        padding: 18px;
+    }
+
+    .map-section h2 {
+        font-size: 21px;
+    }
+
+    #mymap {
+        height: 450px;
+    }
+
+    .search-container {
+        flex-wrap: wrap;
+    }
+
+    #locationSearch {
+        width: 100%;
+    }
+
+    .map-controls button {
+        flex: 1;
+    }
+
+}
+
+@media screen and (max-width: 480px) {
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .header p {
+        font-size: 13px;
+    }
+
+    .map-section {
+        padding: 14px;
+    }
+
+    #mymap {
+        height: 400px;
+    }
+
+    .search-container {
+        gap: 7px;
+    }
+
+    #locationSearch {
+        font-size: 14px;
+    }
+
+    #clearSearch {
+        padding: 12px 15px;
+    }
+
+    .map-controls {
+        flex-direction: column;
+    }
+
+    .map-controls button {
+        width: 100%;
+    }
+
+    .footer {
+        font-size: 12px;
+    }
+
+}

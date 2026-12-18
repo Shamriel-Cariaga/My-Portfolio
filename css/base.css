@@ -1,0 +1,36 @@
+/* base.css - shared by EVERY page (fonts, colours, pixel cursor, pixel borders)*/
+@font-face{font-family:'Press Start 2P';src:url('../assets/fonts/press-start-2p-latin-400-normal.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'VT323';src:url('../assets/fonts/vt323-latin-400-normal.woff2') format('woff2');font-display:swap}
+
+:root{
+  --bg:#171230; --bg2:#221b45; --panel:#2b2358; --panel2:#3a2f74; --line:#7a68d4;
+  --ink:#f3ecff; --muted:#b9abe8; --gold:#ffd86b; --pink:#f0b8e8; --teal:#8fe3d6; --dark:#0f0b22;
+  --px:'Press Start 2P',monospace; --body:'VT323',monospace;
+  /* ---- PIXEL CURSOR (images live in assets/images) ---- */
+  --cursor:url('../assets/images/cursor.png') 1 1, default;
+  --cursor-pointer:url('../assets/images/cursor-pointer.png') 1 1, pointer;
+}
+*{box-sizing:border-box;margin:0;padding:0;cursor:var(--cursor)}
+a,button,[role=button],.clickable,select,summary{cursor:var(--cursor-pointer)}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:22px;line-height:1.15;
+  -webkit-font-smoothing:none;font-smooth:never;image-rendering:pixelated}
+img,canvas,svg{image-rendering:pixelated}
+button{font:inherit;color:inherit;background:none;border:0}
+h1,h2,h3{font-family:var(--px);font-weight:400;line-height:1.5}
+:focus-visible{outline:3px dashed var(--gold);outline-offset:2px}
+
+.px{background:var(--panel);margin:4px;
+  box-shadow:0 -4px 0 0 var(--line),0 4px 0 0 var(--line),-4px 0 0 0 var(--line),4px 0 0 0 var(--line),
+             0 8px 0 0 rgba(0,0,0,.35)}
+.px-dark{background:var(--dark);margin:4px;
+  box-shadow:0 -4px 0 0 #4b3f93,0 4px 0 0 #4b3f93,-4px 0 0 0 #4b3f93,4px 0 0 0 #4b3f93}
+.pxicon{display:inline-block;vertical-align:middle;flex:none}
+
+/* pixel scrollbars */
+*{scrollbar-width:thin;scrollbar-color:var(--line) var(--bg2)}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--line);border:2px solid var(--bg2)}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

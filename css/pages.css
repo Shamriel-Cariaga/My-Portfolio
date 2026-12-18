@@ -1,0 +1,122 @@
+/* pages.css — shared look of the pop-up pages (about, hobbies, library, contact)*/
+body.page{background:var(--bg);overflow:hidden}
+.panel{height:100vh;display:flex;flex-direction:column;
+  background:
+   radial-gradient(circle at 12% 18%,rgba(255,216,107,.10) 0 2px,transparent 3px) 0 0/90px 90px,
+   radial-gradient(circle at 60% 70%,rgba(240,184,232,.09) 0 2px,transparent 3px) 0 0/130px 130px,var(--bg)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;background:var(--panel);border-bottom:4px solid var(--line)}
+.panel-head h1{font-size:clamp(12px,2.2vw,18px);color:var(--gold);text-shadow:3px 3px 0 #171230;display:flex;gap:12px;align-items:center}
+.x{font-family:var(--px);font-size:12px;width:38px;height:38px;background:#d96a8a;color:#fff;box-shadow:0 -3px #f08aa6,0 3px #8a2e4a,-3px 0 #f08aa6,3px 0 #8a2e4a}
+.x:hover{background:#ef7f9f}.x:active{transform:translateY(2px)}
+.panel-body{flex:1;overflow:auto;padding:26px 28px 34px}
+.empty{color:var(--muted);text-align:center;padding:40px}
+
+.tag{display:inline-block;font-size:19px;padding:2px 10px;background:var(--panel2);color:var(--teal);margin:0 6px 8px 0;box-shadow:0 -3px #5546a8,0 3px #5546a8,-3px 0 #5546a8,3px 0 #5546a8}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--px);font-size:10px;padding:10px 14px;margin:4px 10px 4px 0;background:var(--gold);color:#2b2358;text-decoration:none;
+  box-shadow:0 -3px #fff0b8,0 3px #b58a22,-3px 0 #fff0b8,3px 0 #b58a22}
+.btn:hover{background:#ffe79a}.btn:active{transform:translateY(2px)}
+.btn.alt{background:var(--pink);box-shadow:0 -3px #fbe0f7,0 3px #a46a9c,-3px 0 #fbe0f7,3px 0 #a46a9c}
+.h2{font-size:13px;color:var(--pink);margin-bottom:14px}
+
+/* ---------- ABOUT ---------- */
+.about{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:34px;align-items:start}
+.photo{padding:10px;background:var(--panel2);position:relative}
+.photo img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#171230}
+.photo::before,.photo::after{content:"";position:absolute;width:14px;height:14px;background:var(--gold)}
+.photo::before{left:-8px;top:-8px}.photo::after{right:-8px;bottom:-8px}
+.about h2{font-size:clamp(16px,2.6vw,26px);color:var(--ink);text-shadow:3px 3px 0 #5546a8;margin-bottom:10px}
+.role{color:var(--gold);font-size:26px;margin-bottom:6px}
+.tagline{color:var(--pink);margin-bottom:16px}
+.about p{font-size:24px;margin-bottom:12px;max-width:62ch}
+.facts{display:grid;gap:10px;margin:18px 0 20px;padding:14px 18px}
+.fact{display:flex;gap:12px;align-items:center;font-size:23px}.fact b{color:var(--muted);font-weight:400;min-width:98px}.fact svg{color:var(--gold)}
+@media(max-width:640px){.about{grid-template-columns:1fr}.photo{max-width:240px}}
+
+/* ---------- HOBBIES ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px}
+.card{padding:20px;transition:transform .12s steps(2)}
+.card:hover{transform:translateY(-6px)}
+.card .ic{width:64px;height:64px;display:grid;place-items:center;background:var(--panel2);color:var(--gold);margin-bottom:14px;box-shadow:0 -3px #5546a8,0 3px #5546a8,-3px 0 #5546a8,3px 0 #5546a8}
+.card h3{font-size:12px;color:var(--pink);margin-bottom:10px;line-height:1.7}.card p{font-size:23px}
+
+/* ---------- EDUCATION ---------- */
+.edu{padding:14px 18px;margin:10px 4px 18px}.edu-school{font-size:25px;color:var(--ink)}.edu-lvl{color:var(--gold);font-size:23px;margin:2px 0 8px}.edu p{font-size:22px;margin:2px 0 0}
+.credit{margin-top:22px;font-size:21px;color:var(--muted)}.credit a{color:var(--pink)}
+
+
+/* ---------- LIBRARY ---------- */
+.lib2{display:grid;grid-template-columns:1fr minmax(260px,340px);gap:30px;align-items:start}
+.lib2 .case{padding:14px 14px 0}.lib2 .shelf{min-height:230px;justify-content:center}
+.lib2 .spine{width:58px}
+.bk-card{padding:18px;text-align:center;position:sticky;top:0}
+.bk-cover{position:relative;width:170px;margin:0 auto 14px;box-shadow:6px 8px 0 rgba(0,0,0,.45);background:var(--c)}
+.bk-cover img{display:block;width:100%;aspect-ratio:60/85;object-fit:cover}
+.bk-cover b{position:absolute;left:0;right:0;bottom:0;padding:8px 6px;background:rgba(10,7,25,.78);font-family:var(--px);font-weight:400;font-size:8px;line-height:1.6;color:#fff}
+.bk-card h3{font-size:12px;color:var(--gold);margin:4px 0 8px;line-height:1.7}.bk-card .by{color:var(--pink);font-size:22px}
+.bk-card p{font-size:22px;margin:10px 0 12px;text-align:left}
+.reader-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.reader-bar h2{font-size:12px;color:var(--gold);flex:1;min-width:140px;line-height:1.6}
+.reader-bar select{font:inherit;font-size:21px;background:var(--panel2);color:var(--ink);border:0;padding:6px 10px;box-shadow:0 -3px #5546a8,0 3px #2a2252,-3px 0 #5546a8,3px 0 #2a2252}
+.verses{max-width:760px;margin:0 auto;font-size:26px;line-height:1.2;padding:8px 6px}
+.verses h3{font-size:14px;color:var(--pink);margin-bottom:16px}.verses p{margin-bottom:10px}.verses sup{font-family:var(--px);font-size:8px;color:var(--gold);margin-right:8px;vertical-align:top;position:relative;top:4px}
+.pages-reader{max-width:640px;margin:0 auto;display:flex;flex-direction:column}.pages-reader img{width:100%;display:block;image-rendering:auto}
+.note-box{max-width:620px;margin:20px auto;padding:24px;text-align:center}.note-box p{font-size:24px;margin-bottom:14px}
+@media(max-width:760px){.lib2{grid-template-columns:1fr}}
+
+/* ---------- CONTACTS ---------- */
+.contact .panel-body{padding:20px}
+.contact-grid{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:26px;height:100%}
+.people{display:flex;flex-direction:column;gap:16px}
+.who{text-align:center}.who img{width:96px;height:96px;object-fit:cover;box-shadow:0 -4px #7a68d4,0 4px #7a68d4,-4px 0 #7a68d4,4px 0 #7a68d4}
+.who b{display:block;margin-top:14px;font-family:var(--px);font-weight:400;font-size:11px;line-height:1.7}
+.row{display:flex;gap:14px;align-items:center;padding:12px 14px;text-decoration:none;color:var(--ink)}
+a.row:hover{background:var(--panel2)}
+.row .ic{width:46px;height:46px;flex:none;display:grid;place-items:center;background:var(--panel2);color:var(--gold);box-shadow:0 -3px #5546a8,0 3px #5546a8,-3px 0 #5546a8,3px 0 #5546a8}
+.row small{display:block;color:var(--muted);font-size:19px}.row span.v{font-size:23px;word-break:break-word}
+.mapbox{display:flex;flex-direction:column;gap:8px;padding:12px;min-height:420px}
+.map-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:22px;color:var(--ink)}.map-head span{display:flex;gap:8px;align-items:center}
+.mapbox iframe{flex:1;width:100%;min-height:340px;border:0;background:#fff}.mapbox small{color:var(--muted);font-size:19px}
+@media(max-width:760px){.contact-grid{grid-template-columns:1fr}}
+
+/* Holy Bible reader: Old / New Testament filter */
+.seg{display:flex}.seg button{font-family:var(--px);font-size:9px;padding:10px 14px;background:var(--panel2);color:var(--muted);
+  box-shadow:0 -3px #5546a8,0 3px #2a2252,-3px 0 #5546a8,3px 0 #2a2252;margin:0 4px}
+.seg button.on{background:var(--gold);color:#2b2358}
+.verses h3 small{display:block;font-family:var(--body);font-size:20px;color:var(--muted);margin-top:4px}
+.lib2 .spine.wide{width:82px;background:linear-gradient(90deg,#8a2a3a,#7a2230 60%,#5a1824);box-shadow:inset 6px 0 rgba(255,255,255,.25),inset -6px 0 rgba(0,0,0,.3),inset 0 6px #e0b046,inset 0 -6px #e0b046}
+.lib2 .spine.wide span{color:#ffe9a6;font-family:var(--px);font-size:11px;letter-spacing:1px}
+
+.about .left{display:flex;flex-direction:column;gap:6px}.about .left .h2{margin-top:18px}.about .left .credit{margin-top:14px}
+
+/* library*/
+.shelf-sum{padding:16px 20px;margin:6px 6px 0}.shelf-sum h4{font-family:var(--px);font-weight:400;font-size:11px;color:var(--pink);margin-bottom:10px}
+.shelf-sum p{font-size:25px;line-height:1.15;text-align:left;max-width:none}
+.cover-btns{display:flex;gap:10px;justify-content:center;margin:2px 0 12px}
+.btn.sm{font-size:8px;padding:8px 12px;min-width:0;margin:0;box-shadow:0 -2px #fff0b8,0 2px #b58a22,-2px 0 #fff0b8,2px 0 #b58a22}
+.btn.sm.alt{box-shadow:0 -2px #fbe0f7,0 2px #a46a9c,-2px 0 #fbe0f7,2px 0 #a46a9c}
+.lib2 .shelf{height:clamp(300px,calc(100vh - 360px),560px)}
+.lib2 .shelf{height:max(300px,calc(100vh - 390px))!important}
+
+/* library: buttons under the genre tag, highlighter */
+.cover-btns{margin:14px 0 0}
+.btn.md{font-size:11px;padding:12px 20px;margin:0 6px}
+.hl-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:760px;margin:0 auto 14px;padding:8px 12px;background:var(--panel);font-size:22px;color:var(--gold)}
+.hl-bar span{font-family:var(--px);font-size:9px}.hl-bar small{color:var(--muted);font-size:20px;flex-basis:100%}
+.hl-bar .btn.md{font-size:8px;padding:8px 12px;margin:0}
+.hl-sw{width:30px;height:30px;box-shadow:0 -3px #fff,0 3px #0f0b22,-3px 0 #fff,3px 0 #0f0b22}.hl-sw.on,.hl-bar .btn.on{outline:3px solid var(--gold);outline-offset:2px}
+.hl-on{cursor:text}
+mark.hl{color:#2b2358;padding:0 1px}.hl-y{background:#ffe58a}.hl-p{background:#f7b8e6}.hl-g{background:#a8ecdc}.hl-b{background:#b9c8ff}
+
+/* library: note, side (vertical) highlighter, picture reader */
+.lib-note{font-size:20px;color:var(--muted);padding:4px 8px}
+.read-layout{display:flex;gap:22px;align-items:flex-start;max-width:1000px;margin:0 auto}
+.read-layout .verses{flex:1;min-width:0;margin:0;max-width:none}
+.hl-bar{flex-direction:column;align-items:stretch;flex-wrap:nowrap;position:sticky;top:0;width:158px;flex:none;max-width:none;margin:0;padding:12px;gap:12px}
+.hl-sws{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.hl-sws .hl-sw{width:100%;height:34px}
+.hl-bar .btn.md{width:100%;text-align:center;justify-content:center}.hl-bar small{font-size:19px;flex-basis:auto}
+.end-note{text-align:center;color:var(--muted);font-size:21px;margin:16px 0}
+.pages-reader{max-width:760px}
+
+.cr-line{font-size:19px;color:var(--muted);margin-top:8px;line-height:1.1}.shelf-sum .cr-line b{color:var(--gold);font-weight:400}
+.end-note~.cr-line,.read-layout~.cr-line{max-width:760px;margin:10px auto}
+.noscroll .shelf-sum p{font-size:21px}

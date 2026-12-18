@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Room</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="home">
+  <div class="stage">
+    <div class="room" id="room">
+      <!-- THE SMALL ROOM PICTURE-->
+      <img class="room-img" src="room.png" alt="A cozy pixel small room" draggable="false">
+      <div class="glow-wrap" id="glowWrap"><div class="glow" id="glow"></div></div>
+      <div class="sparks" id="sparks"></div>
+      <div class="hits" id="hits"></div>
+      <nav class="sign" id="sign" aria-label="Navigation sign"></nav>
+      <div class="notes" id="notes"></div>
+    </div>
+  </div>
+
+  <div class="label" id="label"></div>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="frame" id="frame"><iframe id="view" title="Content" src="about:blank"></iframe></div>
+  </div>
+  <div class="curtain" id="curtain"></div>
+
+  <script>
+    /* SMALL ROOM SETTINGS
+       label = name shown on hover
+       poly  = outline of the object in picture pixels
+       The computer opens in a new tab: Projects, Welcome and Other Codes. */
+    window.ROOM_CONFIG = {
+      base: '../',
+      image: 'room.png',
+      sign: { left: '11.4%', top: '19%', width: '12.6%' },          // where the hanging sign sits on the door
+      hotspots: [
+        { id: 'portrait', label: 'About Me',  obj: 'Portrait',  page: 'about.html',   size: 'panel',
+          poly: [[1222,42],[1393,42],[1393,268],[1222,268]] },
+        { id: 'teddy',    label: 'Hobbies',   obj: 'Teddy bear', page: 'hobbies.html', size: 'panel',
+          poly: [[1455,348],[1535,348],[1548,385],[1540,438],[1448,438],[1448,385]] },
+        { id: 'computer', label: 'Projects',  obj: 'Computer',  page: 'portfolio.html', newTab: true,
+          poly: [[838,296],[996,296],[996,388],[955,388],[955,402],[880,402],[880,388],[838,388]] },
+        { id: 'books',    label: 'Holy Bible', obj: 'Books',    page: 'library.html?only=bible', size: 'panel',
+          poly: [[448,396],[680,396],[680,482],[448,482]] },
+        { id: 'phone',    label: 'Contacts',  obj: 'Phone',     page: 'contact.html', size: 'phone2',
+          poly: [[1098,402],[1138,398],[1142,446],[1103,450]] }
+      ]
+    };
+  </script>
+  <script src="../js/data.js"></script>
+  <script src="../js/sprites.js"></script>
+  <script src="../js/sfx.js"></script>
+  <script src="../js/script.js"></script>
+</body>
+</html>

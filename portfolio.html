@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Computer</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+</head>
+<body class="os">
+  <div id="screen">
+    <div id="desktop">
+      <div id="icons"></div>
+      <div id="windows"></div>
+      <div class="mark" id="mark"></div>
+    </div>
+    <div id="startMenu" hidden></div>
+    <footer id="taskbar">
+      <button id="startBtn" class="startbtn"></button>
+      <div id="tasks"></div>
+      <span id="clock">12:00</span>
+    </footer>
+    <div id="boot"><pre id="post"></pre><div class="bios" id="biosBox" hidden><div class="osname">PixelOS</div><p id="loadTxt"><span class="lt">starting up<span class="dots" id="pdots"></span></span></p><div class="bar"><i id="bootBar"></i></div></div></div>
+    <div id="shutdown" hidden><p><span class="lt">shutting down<span class="dots" id="sdots"></span></span></p><div class="bar"><i id="downBar"></i></div></div>
+    <div class="scan"></div>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/apps/registry.js"></script>
+  <script src="js/portfolio.js"></script>
+</body>
+</html>
